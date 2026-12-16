@@ -1,0 +1,528 @@
+<div class="flex flex-col min-h-screen bg-gray-100 font-sans">
+
+    <!-- 🔷 NAVBAR -->
+    <nav class="bg-white shadow-sm px-6 py-3 flex justify-between items-center border-b border-gray-100">
+
+        <div class="flex items-center gap-3">
+            <button 
+        class="md:hidden text-blue-700 text-xl font-black"
+        (click)="toggleSidebar()">
+        ☰
+    </button>
+            <div class="bg-blue-700 text-white w-10 h-10 flex items-center justify-center rounded-lg font-black italic text-xl">
+                M
+            </div>
+            <div>
+                <h1 class="text-sm font-black italic tracking-tighter text-blue-700 leading-none uppercase">MAZ SOFTWARE</h1>
+                <p class="text-[10px] font-bold text-gray-400 tracking-[0.2em] -mt-0.5 uppercase">MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+
+            <div class="flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-[10px] font-black tracking-wider border border-blue-100">
+                <span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+                ENCRYPTED SESSION
+            </div>
+
+            <div class="text-right">
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">LOGGED IN AS</p>
+                <p class="text-xs font-bold text-gray-700 uppercase">{{userName}}</p>
+            </div>
+
+            <button (click)="logout()"
+    class="bg-blue-700 text-white px-3 sm:px-5 py-1.5 rounded-md text-[10px] sm:text-xs font-black italic uppercase hover:bg-blue-800 transition-all shadow-sm whitespace-nowrap">
+    <span class="hidden sm:inline">LOGOUT</span>
+    <span class="sm:hidden">⎋</span>
+</button>
+
+        </div>
+    </nav>
+
+    <!-- 🔷 MAIN -->
+    <div class="flex flex-1 relative">
+
+        <!-- SIDEBAR -->
+        <div class="w-64 bg-white shadow-lg flex flex-col p-4 justify-between
+  fixed md:sticky top-0 left-0 h-screen md:h-screen z-50
+  transform transition-transform duration-300"
+
+  [ngClass]="{
+    '-translate-x-full': !isSidebarOpen,
+    'translate-x-0': isSidebarOpen,
+    'md:translate-x-0': true
+  }">
+  <!-- ❌ CLOSE (MOBILE ONLY) -->
+<button 
+    class="md:hidden mb-4 text-right text-gray-600 font-bold"
+    (click)="closeSidebar()">
+    ✕
+</button>
+            <div>
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="bg-blue-600 text-white w-10 h-10 flex items-center justify-center rounded-full font-black italic">
+                        E
+                    </div>
+                    <h2 class="text-sm font-black italic uppercase tracking-tight text-gray-700">Employee Hub</h2>
+                </div>
+
+                <div class="space-y-2">
+
+                    <button (click)="setSection('dashboard')" [ngClass]="menuClass('dashboard')"
+                        class="w-full text-left px-4 py-2 rounded-lg text-[11px] font-black italic uppercase tracking-wide hover:bg-blue-100">
+                        Dashboard
+                    </button>
+
+                    <button (click)="setSection('ongoing')" [ngClass]="menuClass('ongoing')"
+                        class="w-full text-left px-4 py-2 rounded-lg text-[11px] font-black italic uppercase tracking-wide hover:bg-blue-100">
+                        Ongoing Projects
+                    </button>
+
+                    <button (click)="setSection('pending')" [ngClass]="menuClass('pending')"
+                        class="w-full text-left px-4 py-2 rounded-lg text-[11px] font-black italic uppercase tracking-wide hover:bg-blue-100">
+                        Pending
+                    </button>
+
+                    <button (click)="setSection('analytics')" [ngClass]="menuClass('analytics')"
+                        class="w-full text-left px-4 py-2 rounded-lg text-[11px] font-black italic uppercase tracking-wide hover:bg-blue-100">
+                        Analytics
+                    </button>
+
+                </div>
+            </div>
+
+            <button (click)="setSection('account')"
+                class="w-full text-left px-4 py-2 rounded-lg text-[11px] font-black italic uppercase tracking-wide hover:bg-blue-100">
+                My Account
+            </button>
+
+        </div>
+        <!-- 🌑 OVERLAY -->
+<div *ngIf="isSidebarOpen"
+     class="fixed inset-0 bg-black bg-opacity-40 z-40 md:hidden"
+     (click)="closeSidebar()">
+</div>
+
+        <!-- CONTENT -->
+        <div class="flex-1 p-4 sm:p-6 md:p-8">
+
+            <h1 class="w-full text-left py-2 rounded-lg text-[11px] font-black italic uppercase tracking-wide hover:bg-blue-100">Employee Dashboard</h1>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-[0.15em] mb-6">Welcome, {{userName}}</p>
+
+            <!-- DASHBOARD -->
+            <!-- DASHBOARD -->
+<div *ngIf="activeSection === 'dashboard'">
+
+    <!-- HEADER -->
+    <h1 class="text-lg sm:text-xl md:text-2xl font-black italic uppercase tracking-tight text-gray-800">
+        Employee Dashboard
+    </h1>
+    <p class="text-[10px] sm:text-xs md:text-sm font-bold text-gray-400 uppercase tracking-[0.15em] mb-6">
+        Welcome, {{userName}}
+    </p>
+
+    <!-- USER INFO -->
+    <div class="bg-white rounded-2xl shadow p-4 sm:p-6 mb-6">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <p class="text-[9px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    User ID
+                </p>
+                <p class="text-sm sm:text-base lg:text-lg font-bold text-gray-800 break-words">
+                    {{userId}}
+                </p>
+            </div>
+
+            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <p class="text-[9px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    Name
+                </p>
+                <p class="text-sm sm:text-base lg:text-lg font-bold text-gray-800">
+                    {{userName}}
+                </p>
+            </div>
+
+            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <p class="text-[9px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    Role
+                </p>
+                <p class="text-sm sm:text-base lg:text-lg font-bold text-gray-800">
+                    {{userRole}}
+                </p>
+            </div>
+
+            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <p class="text-[9px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    Email
+                </p>
+                <p class="text-sm sm:text-base lg:text-lg font-bold text-gray-800 break-words">
+                    {{userEmail}}
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+        <div *ngFor="let req of clientRequests; let i = index"
+            (click)="openRequestDetails(req)"
+            [ngClass]="getCardColor(i)"
+            class="p-5 sm:p-6 rounded-2xl text-white shadow-lg cursor-pointer transition transform hover:scale-[1.03]">
+
+            <!-- TITLE -->
+            <h3 class="text-base sm:text-lg md:text-xl font-black italic uppercase tracking-tight leading-snug">
+                {{req.title}}
+            </h3>
+
+            <!-- DESCRIPTION -->
+            <p class="text-xs sm:text-sm mt-2 opacity-90 leading-relaxed line-clamp-3">
+                {{req.description}}
+            </p>
+
+            <!-- FOOTER -->
+            <div class="flex flex-wrap justify-between items-center gap-2 mt-5 text-[10px] sm:text-xs font-black uppercase tracking-wider">
+
+                <span class="bg-white/20 px-2 py-1 rounded">
+                    {{req.status}}
+                </span>
+
+                <span class="whitespace-nowrap">
+                    📅 {{ formatDate(req.deadline) }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+            <!-- 🔄 ONGOING PROJECTS -->
+<!-- 🔄 ONGOING PROJECTS (DYNAMIC) -->
+<div *ngIf="activeSection === 'ongoing'">
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div *ngFor="let req of clientRequests; let i = index">
+
+            <!-- ONLY SHOW ONGOING -->
+            <div *ngIf="req.status === 'accepted'"
+                (click)="openRequestDetails(req)"
+                [ngClass]="getCardColor(i)"
+                class="p-6 rounded-2xl text-white shadow-lg hover:scale-105 transition cursor-pointer">
+
+                <!-- TITLE -->
+                <h3 class="text-lg font-black italic uppercase">
+                    {{req.title}}
+                </h3>
+
+                <!-- DESCRIPTION -->
+                <p class="text-xs mt-2 opacity-90">
+                    {{req.description}}
+                </p>
+
+                <!-- PROGRESS (DYNAMIC OR STATIC DEFAULT) -->
+                <!-- 💬 MESSAGE DISPLAY -->
+<div class="mt-4 bg-white/20 p-3 rounded-lg">
+    <p class="text-[9px] font-black uppercase tracking-wider opacity-80">
+        Latest Update
+    </p>
+
+    <p class="text-xs mt-1 italic leading-relaxed">
+        {{ req.message || 'No updates yet' }}
+    </p>
+</div>
+                <!-- FOOTER -->
+                <div class="flex justify-between mt-4 text-[10px] font-black uppercase">
+                    <span class="bg-white/20 px-2 py-1 rounded">
+                        Ongoing
+                    </span>
+                    <span>
+                        📅 {{ formatDate(req.deadline) }}
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+            <!-- ✅ PENDING (FIXED COLORS) -->
+            <div *ngIf="activeSection === 'pending'">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <div *ngFor="let req of clientRequests; let i = index">
+                        <div *ngIf="req.status !== 'accepted'"
+                            (click)="openRequestDetails(req)"
+                            [ngClass]="getPendingCardColor(req.status, i)"
+                            class="p-6 rounded-2xl text-white shadow-lg cursor-pointer hover:scale-105 transition">
+
+                            <h3 class="text-lg font-black italic uppercase tracking-tight">{{req.title}}</h3>
+                            <p class="text-xs mt-2 opacity-90">{{req.description}}</p>
+
+                            <div class="flex justify-between mt-4 text-[10px] font-black uppercase tracking-wider">
+                                <span class="bg-white/20 px-2 py-1 rounded">
+                                    {{req.status}}
+                                </span>
+                                <span>📅 {{ formatDate(req.deadline) }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- ANALYTICS -->
+            <!-- ANALYTICS -->
+<div *ngIf="activeSection === 'analytics'" class="w-full">
+
+    <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider mb-4">
+        Task Analytics
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+
+        <!-- PIE / STATUS -->
+        <div class="bg-white p-4 sm:p-6 rounded-xl shadow w-full">
+            <div class="relative w-full h-[250px] sm:h-[300px]">
+                <canvas id="statusChart" class="!w-full !h-full"></canvas>
+            </div>
+        </div>
+
+        <!-- BAR -->
+        <div class="bg-white p-4 sm:p-6 rounded-xl shadow w-full">
+            <div class="relative w-full h-[250px] sm:h-[300px]">
+                <canvas id="barChart" class="!w-full !h-full"></canvas>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+            <!-- ACCOUNT (ADVANCED UI) -->
+             <div *ngIf="activeSection === 'account'" class="max-w-5xl mx-auto">
+                <div class="bg-white rounded-[2rem] shadow-xl overflow-hidden border border-gray-100">
+                    <div class="bg-gradient-to-br from-[#0047AB] to-blue-800 p-8 text-white">
+                        <h2 class="text-4xl md:text-5xl font-black italic uppercase tracking-tighter">{{userName}}</h2>
+                        <p class="text-sm font-bold opacity-80 uppercase tracking-widest mt-2">{{userRole}} • ID: {{userId}}</p>
+                    </div>
+
+                    <div class="p-8">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <p class="text-[12px] font-black text-gray-400 uppercase tracking-widest">Department</p>
+                                <p class="text-base md:text-lg font-bold text-gray-700">Software Development</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <p class="text-[12px] font-black text-gray-400 uppercase tracking-widest">Location</p>
+                                <p class="text-base md:text-lg font-bold text-gray-700">Chennai, India</p>
+                            </div>
+                            <!-- SKILLS SECTION -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-3">
+
+    <!-- FRONTEND -->
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+        <p class="text-[12px] font-black text-gray-400 uppercase tracking-widest">
+            Frontend
+        </p>
+        <select [(ngModel)]="selectedFrontend"
+    class="mt-4 w-full px-5 py-4 rounded-2xl border text-lg font-bold shadow-sm focus:ring-2 focus:ring-blue-500">
+            <option value="">Select</option>
+    <option *ngFor="let tech of frontendOptions" [value]="tech">
+                {{tech}}
+            </option>
+        </select>
+    </div>
+
+    <!-- BACKEND -->
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+        <p class="text-[12px] font-black text-gray-400 uppercase tracking-widest">
+            Backend
+        </p>
+        <select [(ngModel)]="selectedBackend"
+    class="mt-4 w-full px-5 py-4 rounded-2xl border text-lg font-bold shadow-sm focus:ring-2 focus:ring-blue-500">
+            <option value="">Select</option>
+    <option *ngFor="let tech of backendOptions" [value]="tech">
+                {{tech}}
+            </option>
+        </select>
+    </div>
+
+    <!-- FRAMEWORK -->
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+        <p class="text-[12px] font-black text-gray-400 uppercase tracking-widest">
+            Framework
+        </p>
+        <select [(ngModel)]="selectedFramework"
+    class="mt-4 w-full px-5 py-4 rounded-2xl border text-lg font-bold shadow-sm focus:ring-2 focus:ring-blue-500">
+            <option value="">Select</option>
+    <option *ngFor="let tech of frameworkOptions" [value]="tech">
+                {{tech}}
+            </option>
+        </select>
+    </div>
+
+</div>
+
+<!-- ⭐ RATING SECTION -->
+<div class="mt-8 bg-gray-50 p-6 rounded-2xl border border-gray-100">
+    <p class="text-[12px] font-black text-gray-400 uppercase tracking-widest mb-2">
+        Rating
+    </p>
+
+    <div class="flex gap-3 text-3xl md:text-4xl cursor-pointer">
+        <span *ngFor="let star of [1,2,3,4,5]" 
+      (click)="setRating(star)"
+      class="transition transform hover:scale-125"
+      [class.text-yellow-400]="star <= rating"
+      [class.text-gray-300]="star > rating">
+            ★
+        </span>
+    </div>
+</div>
+                        </div>
+
+                        <div class="mt-8 grid grid-cols-2 gap-4">
+                            <button class="bg-gray-900 text-white py-3 rounded-xl text-[11px] font-black italic uppercase tracking-widest hover:bg-black transition-all">
+                                🔐 Reset Password
+                            </button>
+                            <button (click)="logout()" class="bg-red-600 text-white py-3 rounded-xl text-[11px] font-black italic uppercase tracking-widest hover:bg-red-700 transition-all">
+                                🚪 Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 🔥 TASK DETAILS MODAL -->
+<div *ngIf="showDetails"
+     class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+
+  <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 relative">
+
+    <!-- ❌ CLOSE BUTTON -->
+    <button (click)="closeDetails()"
+            class="absolute top-3 right-4 text-gray-500 text-xl font-bold">
+      ✕
+    </button>
+
+    <!-- TITLE -->
+    <h2 class="text-xl font-black italic uppercase text-gray-800 mb-4">
+      {{selectedRequest?.title}}
+    </h2>
+
+    <!-- DESCRIPTION -->
+    <p class="text-sm text-gray-600 mb-4">
+      {{selectedRequest?.description}}
+    </p>
+
+    <!-- DETAILS GRID -->
+    <div class="grid grid-cols-2 gap-4 text-sm font-bold">
+
+      <div class="bg-gray-50 p-3 rounded-lg">
+        Frontend: <span class="text-blue-700">{{selectedRequest?.frontend}}</span>
+      </div>
+
+      <div class="bg-gray-50 p-3 rounded-lg">
+        Backend: <span class="text-blue-700">{{selectedRequest?.backend}}</span>
+      </div>
+
+      <div class="bg-gray-50 p-3 rounded-lg">
+        Framework: <span class="text-blue-700">{{selectedRequest?.framework}}</span>
+      </div>
+
+      <div class="bg-gray-50 p-3 rounded-lg">
+        Database: <span class="text-blue-700">{{selectedRequest?.database}}</span>
+      </div>
+
+      <div class="bg-gray-50 p-3 rounded-lg col-span-2">
+        Budget: <span class="text-green-600">₹{{selectedRequest?.budget}}</span>
+      </div>
+
+    </div>
+
+    <!-- STATUS INPUT -->
+    <!-- 💬 MESSAGE SECTION -->
+<div class="mt-6">
+  <label class="text-xs font-black uppercase text-gray-400">
+    Message / Notes
+  </label>
+
+  <textarea [(ngModel)]="selectedRequest.message"
+          (keydown)="blockSpecialChars($event)"
+          (paste)="handlePaste($event)"
+          rows="3"
+          placeholder="Write update or notes..."
+          class="mt-2 w-full px-4 py-2 border rounded-lg text-sm font-semibold resize-none">
+</textarea>
+</div>
+
+<!-- 📊 STATUS SECTION -->
+<div class="mt-6">
+  <label class="text-xs font-black uppercase text-gray-400">
+    Update Status
+  </label>
+
+  <select [(ngModel)]="selectedRequest.status"
+          class="mt-2 w-full px-4 py-2 border rounded-lg font-bold">
+    <option value="pending">Pending</option>
+    <option value="accepted">Ongoing</option>
+    <option value="completed">Completed</option>
+  </select>
+</div>
+
+<!-- 📅 DEADLINE (CALENDAR INPUT) -->
+<div class="mt-6">
+  <label class="text-xs font-black uppercase text-gray-400">
+    Update Deadline
+  </label>
+
+  <input type="date"
+         [(ngModel)]="selectedRequest.deadline"
+         class="mt-2 w-full px-4 py-2 border rounded-lg font-bold">
+</div>
+
+<!-- ⏰ TIME INPUT -->
+<div class="mt-6">
+  <label class="text-xs font-black uppercase text-gray-400">
+    Select Time
+  </label>
+
+  <input type="time"
+         [(ngModel)]="selectedRequest.time"
+         class="mt-2 w-full px-4 py-2 border rounded-lg font-bold">
+</div>
+
+<!-- SAVE BUTTON -->
+<button (click)="updateStatus()"
+        class="mt-5 bg-blue-700 text-white px-5 py-2 rounded-lg font-bold hover:bg-blue-800 w-max">
+  Save Changes
+</button>
+
+<!-- DEADLINE DISPLAY (BOTTOM RIGHT) -->
+<div class="absolute bottom-4 right-6 text-xs font-black text-gray-500">
+  📅 {{ formatDate(selectedRequest?.deadline) }}
+</div>
+
+    
+
+    <!-- DEADLINE -->
+    <div class="absolute bottom-4 right-6 text-xs font-black text-gray-500">
+      📅 {{ formatDate(selectedRequest?.deadline) }}
+    </div>
+
+  </div>
+</div>
+    <!-- FOOTER -->
+    <footer class="bg-gray-50 border-t px-6 py-3 flex justify-between text-[9px] font-black text-gray-400 uppercase tracking-[0.2em]">
+        <div>© 2026 <span class="text-gray-900 font-black">MAZ SOFTWARE</span></div>
+        <div>IDENTITY: <span class="text-blue-600 font-black">{{userEmail}}</span></div>
+    </footer>
+
+</div>
